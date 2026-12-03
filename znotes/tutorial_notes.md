@@ -191,7 +191,7 @@ const start = function startGameHandler() {
   console.log("Game Starting...");
 };
 
-### anonymus function
+### anonymous function
 useful for functions that are called only once in the script
 ie:
 const start = function () {
@@ -212,8 +212,12 @@ startGameBtn.addEventListener("click", function starGame () {
   console.log("Game Starting...")
 });
 
+#### Arrow function in anonymous functions
 
-
+ie: const add1 = function (a,b) { return a+b; }
+ie: const add2 = (a,b) => a+b; //single line fn > omit {} and return keyword
+ie: const add3 =  () => {do something;} // no arguments > empty ()
+ie: const add4 =  arg => {do something;} // one arg > omit ()
 
 ### callback functions / functions in functions
 ### default arguments & rest operator

@@ -5,8 +5,8 @@ const SEL_PAPER = "PAPER";
 const SEL_SCISSORS = "SCISSORS";
 const DEFAULT_USER_CHOICE = SEL_ROCK;
 const RES_DRAW = "DRAW";
-const RES_PLAYER = "PLAYER WINS";
-const RES_COMPUTER = "COMPUTER_WINS";
+const RES_PLAYER_WINS = "PLAYER WINS";
+const RES_COMPUTER_WINS = "COMPUTER_WINS";
 
 let gameIsRunning = false;
 
@@ -43,9 +43,9 @@ const getWinner = function (cChoice, pChoice) {
     (cChoice === SEL_PAPER && pChoice === SEL_SCISSORS) ||
     (cChoice === SEL_SCISSORS && pChoice === SEL_ROCK)
   ) {
-    return RES_PLAYER;
+    return RES_PLAYER_WINS;
   } else {
-    return RES_COMPUTER;
+    return RES_COMPUTER_WINS;
   }
 };
 
@@ -61,6 +61,15 @@ startGameBtn.addEventListener("click", function () {
   const computerSelection = getComputerChoice();
   console.log(`Player: ${playerSelection} | Computer: ${computerSelection}`);
   const winner = getWinner(computerSelection, playerSelection);
+  let message = `You picked ${playerSelection}, Computer picked ${computerSelection}. You `;
+  if (winner === RES_DRAW) {
+    message = message + "had a draw.";
+  } else if (winner === RES_PLAYER_WINS) {
+    message = message + "won. :-)";
+  } else {
+    message = message + "lost. :-(";
+  }
+  alert(message);
   console.log(`Game Result: ${winner}`);
   gameIsRunning = false;
 });
