@@ -73,3 +73,58 @@ startGameBtn.addEventListener("click", function () {
   console.log(`Game Result: ${winner}`);
   gameIsRunning = false;
 });
+
+// not related to game
+
+const combine = (resultHandler, operation, ...numbers) => {
+  const validateNumber = number => {
+    return isNaN(number) ? 0 : number;
+  }; // if it is not a number, returns 0, else returns the number
+  // ...numbers (Rest operator) > takes several parameters and creates array
+
+  let sum = 0;
+  for (const num of numbers) {
+    if (operation === 'ADD') {
+      sum += validateNumber(num);
+    } else {
+      sum -= validateNumber(num);
+    }
+  }
+  resultHandler(sum); // calls the function specified in this parameter > fn showResult in this example
+};
+
+const showResult = (messageText, result) => {
+  alert(messageText + ' ' + result);
+};
+
+// bind, passes a value, but don't want to directly execute
+combine(
+  showResult.bind(this, 'The result after adding all numbers is:'),
+  'ADD',
+  1,
+  5,
+  'fdsa',
+  -3,
+  6,
+  10
+);
+combine(
+  showResult.bind(this, 'The result after adding all numbers is:'),
+  'ADD',
+  1,
+  5,
+  10,
+  -3,
+  6,
+  10,
+  25,
+  88
+);
+combine(
+  showResult.bind(this, 'The result after subtracting all numbers is:'),
+  'SUBTRACT',
+  1,
+  10,
+  15,
+  20
+);

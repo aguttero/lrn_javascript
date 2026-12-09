@@ -114,9 +114,6 @@ var n = Math.random();
 n = Math.floor(n*6) + 1;
 console.log (n);
 
-
-
-
 ## logical operators
 === is equal to and data type match
 !== is not equal to
@@ -219,10 +216,65 @@ ie: const add2 = (a,b) => a+b; //single line fn > omit {} and return keyword
 ie: const add3 =  () => {do something;} // no arguments > empty ()
 ie: const add4 =  arg => {do something;} // one arg > omit ()
 
-### callback functions / functions in functions
-### default arguments & rest operator
-### bind()
+#### function that returns an object with shortened syntax:
+ie: const loadPerson = pName => ({name: pName});
+Extra () neede around the object, otherwise {} would be interpreted as the function body delimiters.
 
+### Arguments > Default values
+if missing argument JS will not generate an error as Python does
+ie: 
+const getWinner = (cChoice, pChoice = DEFAULT_VALUE) => { do something; return;}
+
+### Arguments > REST OPERATOR
+Calling a function with multiple parameters:
+* Use a list as parameter, iterate thr list
+ie: const sumUp = (numbers) => {
+  let sum = 0;
+  for (const num of numbers) {
+    sum += sum;
+  }
+  return sum;
+  };
+  console.log (sumUp([1,5,10,-3,6,19,...,n]));
+
+* RECOMMENDED FOR ES6 > use REST operator
+* Use rest ... operator > merges parameters into an array:
+* needs to be the last in the fn declaration argumet list
+* only one rest paramenter in the fn declaration
+ie: const sumUp = (...numbers) => {
+  let sum = 0;
+  for (const num of numbers) {
+    sum += sum;
+  }
+  return sum;
+  };
+  console.log (sumUp(1,5,10,-3,6,19,...,n));
+
+* This is how it was done before ES6, then replaced by REST operator
+* Don't USE THIS SYNTAX. is OLD
+* use 'arguments' keyword (requires function keyword in fn declaration instead of arrow fn)
+ie: const sumUp = function () {
+  let sum = 0;
+  for (const num of arguments) {
+    sum += sum;
+  }
+  return sum;
+  };
+  console.log (sumUp(1,5,10,-3,6,19,...,n));
+
+### callback functions / functions in functions
+
+
+### .bind()
+functionName.bind(this, parameter1, .. ,n) prepares the function for execution. 
+useful when functions are executed by an event listener or other trigger
+  - parametr1 is always processed as first argument
+  - See example in academind/calculator/app.js and academind/function_tut/app.js
+
+### .call() .appy()
+- similar to bind but immediately executes the function 
+
+  
 ### Fat Arrow function
 Arrow functions give you two massive benefits:
 1. Shorter, Cleaner Syntax
