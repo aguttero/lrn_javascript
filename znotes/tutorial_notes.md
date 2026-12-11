@@ -429,13 +429,89 @@ in index.js > alert("health-check ok");
 
 ### console commands // DOM navigation and reference
 document; > shows the doc tree
+console.dir(document); > shows detaild JS object with all properties
+  - body
+  - documentElement
+  - head
+window; > topmost object that browser exposes (tab in browser)
+  - window.alert() = to alert()... browser automatically adds 'window.' to everything
+  - window.outerHeight // outerWidth
 document.firstElementChild;
 document.lastChild.firstElementChild; // and so on, multiple options
 - in browser dev tool > 'Elements' > right click > copy JS path
 i.e: document.querySelector("body > ul > li:nth-child(2)");
 
-* js selector.click() > perfirms click action
+In dev tools > elements $0 is the element you clicked on
+console.dir($0); will detail the selected element
+if h1 is selected is equivalent to: console.dir(h1);
+
+* selector.click(); > performs click action
 i.e: document.querySelector("body > input[type=checkbox]").click();
+
+### query DOM elements
+Most used query functions
+single element:
+- querySelector(); > uses CSS selector. First match element
+- getElementById(); > uses htm id selector
+multiple element:
+- querySelectorAll(); > CSS selector
+- getElementsByTagName(); or by class name etc > shows properties like innerHTML, innerText, etc
+
+### document selectors
+document.body
+document.head
+document.documentElement > selects the <html> element node
+
+### documentation
+https://www.udemy.com/course/javascript-the-complete-guide-2020-beginner-advanced/learn/lecture/16013424#overview
+
+https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelector
+https://developer.mozilla.org/en-US/docs/Web/API/Document/getElementById
+https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelectorAll
+https://developer.mozilla.org/en-US/docs/Web/API/Document/getElementsByClassName
+https://developer.mozilla.org/en-US/docs/Web/API/Element/getElementsByTagName
+https://developer.mozilla.org/en-US/docs/Web/API/Document/getElementsByName
+
+#### examples
+* id
+document.getElementById('main-title'); (has to be an element id)
+console.dir (document.getElementById('main-title'));
+
+* save in a const and search for child elements only in that node
+const h1 = document.getElementById('main-title');
+h1.querySelector() // ZAG Can't user getElementbyID in here, but all others yes
+
+* querySelector
+searches element tags or #ids or .class-name
+const ul = document.queruSelector('ul');
+ul.querySelector('li'); > first matching 'li' in ul
+
+document.querySelector('.list-item') > returns first matching element 
+  .list-item  > CSS class 
+  #list-item > CSS id
+
+document.querySelector('ul li:first-of-type') > returns first matching element 
+document.querySelector('ul li:lastt-of-type') > returns first matching element 
+
+
+* querySelectorAll > returns all matching items
+document.querySelectorAll('.list-item') > returns array of matching elements 
+
+
+
+* class Name (not often used) (CSS class name)
+document.getElementsByClassName('list-item'); > array
+
+
+### nodes and elements
+- nodes > objects that make up the domn
+- elements >HTML tags > element nodes or 'elements'
+  - have special properties and methods to interact with
+- text > text nodes
+- attributes > attribute nodes
+
+
+
 
 ### Property getter and setter & Methods
 * get:
