@@ -510,10 +510,36 @@ document.getElementsByClassName('list-item'); > array
 - text > text nodes
 - attributes > attribute nodes
 
+### evaluating and manipulating elements
+To see what propoerties are available: > list properties:
+- console.dir(p)
+- search mdn 'html element name' properties and see 
 
+* get:
+ie: 
+<p id ="welcome-text" class="text-default">Welcome!</p>
+const p = document.getElementById('welcome-text');
+p.textContent > "Welcome!"
+p,id > "welcome-text"
+p.className > "text-default"
+
+
+* set:
+p.className > "new-class" 
+p.setAttribute ()
+
+### Attributes and Properties
+attributes are what is listed in the html element codelne
+properties are those of the JS object
+
+#### setAttribute() and getAttribute
+- get and set the values in the html codeline (ie: class or id)
+- special attention with 'input' element .value behaviour
 
 
 ### Property getter and setter & Methods
+To see what propoerties are available:
+console.dir(p)
 * get:
 car.color; > returns the value of the color property
 
@@ -527,7 +553,7 @@ car.nunberOfDoors = "0";
 
 #### get selectors
 document.getElements (plural > returns an array, not a single element)
-- getElementsByTagName("li")[];
+- getElementsByTagName("li")[n];
 - getElementsByClassName("[class name]");
 
 - document.getElementById("id") (singular > 'id' are unique)
@@ -538,7 +564,16 @@ document.getElements (plural > returns an array, not a single element)
 - allows to mix Tag + id + class +  positional
 - also uses the CSS type of selection (#list a) anchor tag, inside a #list id
 
-- document.querySelectorAll > array
+- document.querySelectorAll > array this is more used than getElementsByTagName
+ZAG: 
+  - querySelecytorAll produces a snapshot array
+  - getElementsByTagName produces a modifiable array
+
+##### example
+const allLis = document.querySelectorAll('li');
+allLis;
+allLis[0];
+
 
 #### css style manipulation example
 - document.querySelector("button").classList.add("invisible");
@@ -556,6 +591,51 @@ document.getElements (plural > returns an array, not a single element)
 - document.querySelector("a").getattribute("href");
 - document.querySelector("a").setattribute("href","https://new.url.example");
 
+### Childs, parents, descendants, ancestors
+ie:
+* up
+p.parentNode > selects any node
+p.parentElement > selects only html element node
+* down
+p.childNodes, children, querySelector...
+p.firstChile, firstElementChild, lastChild, lastElementChild
+*siblings (in the same hierarchy in the DOM tree, don't need to be the same element > header can be a sibling of ul )
+previousSibling, previousElementSibling
+nextSibling, nextElementSibling
+
+### closest()
+
+ie:
+const liFirst = document.querySelector('li')
+liFirst.closest('body') // lets me select an ancester that is up in the tree that indirectly wraps the current selected element
+
+### Style in DOM elements
+- via style property (ie backgroundColor)
+- via className
+- via classList
+
+ie:
+const sty = document.querySelector('section');
+sty.style.backgroundColor = 'green';
+
+sty.classList. methods > contains, add, replace, reomove, toggle 
+.toggle checks if class is set, and toggles it
+
+ie: toggle:
+button.addEventListener ('click', () => {
+  section.classList.toggle('visible');
+  section.classList.toggle('invisible'); // irrelevant, visible does all the work
+});
+
+### creating and inserting elements
+
+.innerHTML > good when need to change the whole html content (if adding, browser re renders whole thing > bad performance) to add is better insertAdjacentHTML ()
+insertAdjacentHTML()
+createElement()
+  appendChild() / append()
+  prepend(), before(), after(), insertBefore()
+
+  
 ## event listener
 addEventListener (event, function);
 * example: click inspect over an element in a browser (gets selected as $0)
