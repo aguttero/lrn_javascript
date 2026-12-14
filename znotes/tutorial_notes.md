@@ -635,6 +635,10 @@ createElement()
   appendChild() / append()
   prepend(), before(), after(), insertBefore()
 
+ie:
+const div = document.querySeletor('div');
+div.insertAdjacentHTML('beforeend', '<p>Something</p>');
+
   
 ## event listener
 addEventListener (event, function);
