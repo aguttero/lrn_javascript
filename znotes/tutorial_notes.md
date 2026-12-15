@@ -629,17 +629,65 @@ button.addEventListener ('click', () => {
 
 ### creating and inserting elements
 
-.innerHTML > good when need to change the whole html content (if adding, browser re renders whole thing > bad performance) to add is better insertAdjacentHTML ()
-insertAdjacentHTML()
-createElement()
+* .innerHTML > good when need to change the whole html content (if adding, browser re renders whole thing > bad performance) to add is better insertAdjacentHTML ()
+* insertAdjacentHTML() > for simple not complex insertions, or insertions that don't need later changes or js access. better for performance
+* createElement()
   appendChild() / append()
   prepend(), before(), after(), insertBefore()
 
-ie:
+* ie insertAdjacent
 const div = document.querySeletor('div');
 div.insertAdjacentHTML('beforeend', '<p>Something</p>');
 
-  
+- issue, if adding complex html and need to get direct js access to manage, it is very difficult
+- best approach: 
+
+* **ie createElement()**
+- always called from document. DOM object > document.createElement()
+- syntax: document.crateElement('tag-name');
+- ie: const list = document.querySelector('ul'); // to assing the list
+  - const newLi = document.createElement('li'); // creates a li element
+  - list.appendChild(newLi);
+  - newLi.textContent = 'item 4 of list';
+  - list.append(new-node1,new-noden,'some text-content-at-end')
+  - also list.prepend - add at the beginning
+  - also list.lastElementChild.before/after(newLi); (issues with safari)
+  - alos list.firstElementChild.replaceWith(newLi);
+
+* insertAdjacentElement('beforebegin', 'afterbegin','before/afterend',new node element ) - no issues with safari
+
+To COPY elements instead of recreate them;
+* cloneNode (boolean >deep clone default=false) - true: clones all nested/descendents nodes
+ie: const newLi2 = newLi.cloneNode(true);
+
+### Static and Live Node List
+ie: If i add an item to a list after assigning it will be static (keep the original snapshot of the element, or dynamic, reflect actual element status)
+* static collection: querySelectorAll
+* Live Collection: getElementsByTagName/ all getElementsBy* 
+
+### remove elements
+check mdn for browser compatibility
+
+replace
+list.remove(); // explorer does not support /6 years ago)
+list.parentElement.removeChild(list);
+
+### browser support of methods
+check mdn for browser support
+
+* broad support:
+- appendChild()
+- insertAdjacentElement()
+- replaceChild()
+- removeChild()
+
+* not widely supported by browsers (safari, explorer)
+- append(), prepend(), before/after(), replaceWith(), remove()
+
+## Movie database with Modal - l160
+
+
+
 ## event listener
 addEventListener (event, function);
 * example: click inspect over an element in a browser (gets selected as $0)
