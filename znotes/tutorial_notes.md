@@ -622,6 +622,7 @@ sty.classList. methods > contains, add, replace, reomove, toggle
 .toggle checks if class is set, and toggles it
 
 ie: toggle:
+checks if a class is present or not in the element and then toggles it. It does not modify other classes in the element
 button.addEventListener ('click', () => {
   section.classList.toggle('visible');
   section.classList.toggle('invisible'); // irrelevant, visible does all the work
@@ -685,6 +686,22 @@ check mdn for browser support
 - append(), prepend(), before/after(), replaceWith(), remove()
 
 ## Movie database with Modal - l160
+### CSS BEM Naming convention
+BEM means Block, Element, Modifier
+BEM breaks class names down into three parts:
+• Block (btn): The standalone component itself (a standard button).
+• Element (btn__icon): A child part that belongs inside the block, separated by two underscores (__).
+• Modifier (btn--passive): A different style, state, or size of that block, separated by two hyphens (--).
+
+Many multi-word CSS classes already use single hyphens (like btn-primary or nav-bar). Using a double hyphen makes it immediately obvious where the base component's name ends and where its variation begins (for example, primary-btn--large).
+
+#### ie:
+<!-- A standard button -->
+<button class="btn">Confirm</button>
+
+<!-- A standard button + a modified look -->
+<button class="btn btn--passive">Cancel</button>
+<button class="btn btn--danger">Delete</button>
 
 
 
