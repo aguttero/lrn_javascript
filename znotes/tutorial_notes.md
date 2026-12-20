@@ -703,6 +703,53 @@ Many multi-word CSS classes already use single hyphens (like btn-primary or nav-
 <button class="btn btn--passive">Cancel</button>
 <button class="btn btn--danger">Delete</button>
 
+## Arrays
+### creating methods
+const numbers = [1,2,3]; > normal way
+const numbers2 = new Array ();
+  - const numbers2 = new Array (1,2); > normal array > [1,2] > 'new' is optional
+  - const numbers2 = Array (1,2); same as above
+  - const specialCase = new Array (5); > creates an empty array with a length of 5
+const numbers3 = Array.of(1,2);
+const numbers3 = Array.from(<iterable>); 
+  - separates a string into array of chars
+  - create array of 'li' list items
+      const listItems = document.querySelectorAll('li');
+      const moreNumbers = Array.from(listItems);
+ 
+### data types
+ can store, numbers, strings, objects
+ can be nested arrays (multidimensional arrays)
+
+### index based - idex starts in 0
+console.log(numbers[1]); > outputs 2nd element
+
+### methods
+* add data > push and unshift return the length of the resulting array
+  - push addd element at the end of the array
+  const hobbies = ['fishing','ski']
+  hobbies.push ('cooking') > ['fishing','ski','cooking']
+  - unshifts adds element at the beginning
+  hobbies.unshift('coding') > ['coding','fishing','ski','cooking']
+  const arrayLenght = hobbies.unshift ('hiking') > retunrs 5
+* remove last element: pop();
+const poppedValue = hobbies.pop(); > if you need to store the popped item
+
+* remove first element: shift(); > also returns the element removed
+' shifts to the left ' that is the origin of the name
+
+* edit or add an element with index number
+hobbies[5] = 'new hobbie';
+if there is no element in [4] or [3] JS creates empty spots
+
+* insert an element in the middle > SPLICE
+
+
+#### perfomance. shift and unshift are slower than pop and push
+because they have to re-assign all the indexes in the array
+
+
+
 
 
 ## event listener
