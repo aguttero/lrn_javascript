@@ -704,7 +704,7 @@ Many multi-word CSS classes already use single hyphens (like btn-primary or nav-
 <button class="btn btn--danger">Delete</button>
 
 ## Arrays
-### creating methods
+### create methods
 const numbers = [1,2,3]; > normal way
 const numbers2 = new Array ();
   - const numbers2 = new Array (1,2); > normal array > [1,2] > 'new' is optional
@@ -742,8 +742,73 @@ const poppedValue = hobbies.pop(); > if you need to store the popped item
 hobbies[5] = 'new hobbie';
 if there is no element in [4] or [3] JS creates empty spots
 
-* insert an element in the middle > SPLICE
+#### splice
+* only works in real arrays (not in array like or iterables)
+  need to convert to array with Array.from()
 
+* insert an element in the middle > SPLICE
+* syntax splice(start index number, deleteCount, items:string)
+- ie: to insert: hobbies.splice (2,0,'Good Food', 'coding')
+
+* delete:
+* syntax splice(start index number, deleteCount)
+* returns removed elements const removedElements = hobbies.splice(0,1)
+* if index is negative it starts from the end > (-1,1) deletes the last item, (-2, 1) deletes the second last element 
+* if delete count is not specified it deletes everythong to the right
+- ie: to delete: hobbies.splice (2,1) > deletes 1 item in index 2
+- ie: hobblies.splice(0) deletes all items in the array
+- ie: hobblies.splice(2) deletes all items starting in index 2
+
+#### slice
+* select ranges of an array
+* can create a copy(brand new object) of the array instead of an index reference
+- ie: const testResults = [1, 5.3, -5, 10, 4] 
+  - const storedResults = testResults.slice()
+
+* range syntax: slice(start index, end index) does not include end
+- ie: const storedResults = testResults.slice(0,2) > array with items index 0,1
+- ie slice(-3,-1) > two elements from the end: index -3 and -2
+- ie slice (2) > all elements from index 2 to the end
+
+#### concat
+Allows to concatenate elements at the end of an array
+Extracts elements from the given arrays
+Creates a new array (new object instance)
+- ie: const storedResults = testResults.cocat([3.99,2])
+
+#### find and replace
+* .indexOf(searched value, from:search-start index-number)
+* finds the first matching value
+* returns -1 if not found
+* does not search inside an array with objects (dictionaries)
+ie: foundIndex = testResults.indexOf(5.3)
+
+* search from the end (right)
+* returns -1 if not found
+* .lastIndexOf();
+
+#### find in objects .find() and .findIndex()
+* syntax: .find((up to 3 args) => {return true or false})
+* syntax: .find((single element of array, index of single element, full array ))
+* it returns the first match
+* it is a reference not a copy to the object
+ie: const personData = [{name: 'Max'}, {name: 'Manuel'}]
+   const manuel = personData.find((person, idx, persons) => {
+      return person.name === 'Manuel';
+});
+  returns > {name: 'Manuel'}
+
+* findIndex() > returns the index number
+ie: const maxIndex = personData.findIndex((person, idx, persons) => {
+  return person.name === 'Max';
+});
+
+#### includes > works on primitive values (not objects)
+Check if a primitive value exist in the array
+returns true or false
+- ie: console.log(testResults.includes (-10));
+  equivalent code, use indexOf and validate is not equal to -1
+  ie: console.log(testResults.indexOf (-10) !== -1);
 
 #### perfomance. shift and unshift are slower than pop and push
 because they have to re-assign all the indexes in the array
