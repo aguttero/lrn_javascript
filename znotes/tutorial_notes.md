@@ -813,7 +813,7 @@ returns true or false
 #### perfomance. shift and unshift are slower than pop and push
 because they have to re-assign all the indexes in the array
 
-
+#### for each 
 
 
 
